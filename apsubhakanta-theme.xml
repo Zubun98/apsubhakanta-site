@@ -1,0 +1,1342 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='2.0.0' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+  <b:include data='blog' name='all-head-content'/>
+
+  <title><data:view.title.escaped/></title>
+  <meta expr:content='data:view.description.escaped' name='description'/>
+  <meta content='ca-pub-4682733061826253' name='google-adsense-account'/>
+  <meta content='#9e2a2b' name='theme-color'/>
+
+  <!-- Open Graph Metadata -->
+  <meta expr:content='data:view.title.escaped' property='og:title'/>
+  <meta expr:content='data:view.description.escaped' property='og:description'/>
+  <meta expr:content='data:view.url.canonical' property='og:url'/>
+  <b:if cond='data:view.isSingleItem'>
+    <meta content='article' property='og:type'/>
+    <b:if cond='data:view.featuredImage'>
+      <meta expr:content='resizeImage(data:view.featuredImage, 1200)' property='og:image'/>
+    </b:if>
+  <b:else/>
+    <meta content='website' property='og:type'/>
+  </b:if>
+
+  <!-- Crisp AP Monogram Favicon -->
+  <link href='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%239e2a2b%22/%3E%3Ctext x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Georgia,serif%22 font-size=%2228%22 font-weight=%22700%22 fill=%22%23faf7f2%22%3EAP%3C/text%3E%3C/svg%3E' rel='icon' type='image/svg+xml'/>
+
+  <!-- Bilingual Typography: Newsreader (English Serif), Noto Serif/Sans Oriya (Odia), Inter (UI) -->
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&amp;family=Noto+Sans+Oriya:wght@400;500;600;700&amp;family=Noto+Serif+Oriya:wght@400;500;600;700&amp;display=swap' rel='stylesheet'/>
+
+  <!-- Prevent theme flicker on load -->
+  <script type='text/javascript'>
+    //<![CDATA[
+    (function(){
+      try {
+        var t = localStorage.getItem('ap_theme') || 'paper';
+        var fs = localStorage.getItem('ap_font_size');
+        document.documentElement.setAttribute('data-theme', t);
+        if (fs) document.documentElement.style.setProperty('--reader-font-size', fs + 'rem');
+      } catch(e) {}
+    })();
+    //]]>
+  </script>
+
+  <b:skin><![CDATA[
+/*
+-----------------------------------------------
+Blogger Theme: A P Subhakanta Editorial Journal
+Backend: 100% Native Blogger (Layouts v3)
+Design: Paper / Sepia / Ink Bilingual Journal
+-----------------------------------------------
+
+<Group description="Brand & Colors" selector="body">
+  <Variable name="accent.color" description="Primary Accent Color" type="color" default="#9e2a2b" value="#9e2a2b"/>
+  <Variable name="accent.hover" description="Primary Accent Hover" type="color" default="#7f2021" value="#7f2021"/>
+  <Variable name="brass.color" description="Secondary Ochre Accent" type="color" default="#9a6b24" value="#9a6b24"/>
+</Group>
+*/
+
+:root {
+  --bg: #faf7f2;
+  --bg-alt: #f2ece1;
+  --surface: #ffffff;
+  --surface-tint: #f6f1e8;
+  --ink: #1c1917;
+  --ink-soft: #3a3530;
+  --muted: #655e55;
+  --border: #e2dad0;
+  --border-strong: #c9bfb0;
+  --accent: $(accent.color);
+  --accent-hover: $(accent.hover);
+  --accent-soft: rgba(158, 42, 43, 0.08);
+  --brass: $(brass.color);
+  --brass-soft: rgba(154, 107, 36, 0.11);
+  --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.05);
+  --shadow-md: 0 10px 30px rgba(28, 25, 23, 0.08);
+  --shadow-lg: 0 22px 60px rgba(28, 25, 23, 0.14);
+  --header-bg: rgba(250, 247, 242, 0.94);
+
+  --font-display: "Newsreader", "Noto Serif Oriya", Georgia, serif;
+  --font-body-en: "Newsreader", Georgia, serif;
+  --font-body-or: "Noto Serif Oriya", "Noto Sans Oriya", serif;
+  --font-ui: "Inter", "Noto Sans Oriya", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --reader-font-size: 1.15rem;
+  --container-max: 1200px;
+  --reader-max: 720px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme="sepia"] {
+  --bg: #f3e9d6;
+  --bg-alt: #e9dcc3;
+  --surface: #fbf5e9;
+  --surface-tint: #efe3cc;
+  --ink: #2c2117;
+  --ink-soft: #433426;
+  --muted: #6c5945;
+  --border: #d9cab0;
+  --border-strong: #c0ae8f;
+  --accent: #8f2d22;
+  --accent-hover: #6e2017;
+  --accent-soft: rgba(143, 45, 34, 0.1);
+  --header-bg: rgba(243, 233, 214, 0.95);
+}
+
+html[data-theme="ink"] {
+  --bg: #141210;
+  --bg-alt: #1c1916;
+  --surface: #201c19;
+  --surface-tint: #25201c;
+  --ink: #ede6da;
+  --ink-soft: #d6cec0;
+  --muted: #a69c8e;
+  --border: #332d27;
+  --border-strong: #494139;
+  --accent: #d96459;
+  --accent-hover: #e67d73;
+  --accent-soft: rgba(217, 100, 89, 0.14);
+  --brass: #d4a657;
+  --brass-soft: rgba(212, 166, 87, 0.14);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 26px 70px rgba(0, 0, 0, 0.55);
+  --header-bg: rgba(20, 18, 16, 0.94);
+}
+
+/* Reset & Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  line-height: 1.6;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font-family: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.widget { margin: 0; }
+.section { margin: 0; }
+.navbar, .Attribution, .quickedit, .blog-admin { display: none !important; }
+
+.container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 24px; }
+@media (max-width: 640px) { .container { padding: 0 16px; } }
+
+/* Reading Progress Bar */
+.reading-progress {
+  position: fixed; top: 0; left: 0; width: 0%; height: 3px;
+  background: var(--accent); z-index: 120; pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* Header & Masthead */
+.site-header {
+  position: sticky; top: 0; z-index: 90;
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.utility-bar { border-bottom: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); }
+.utility-inner { display: flex; align-items: center; justify-content: space-between; min-height: 34px; gap: 12px; }
+.utility-meta { letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.theme-switcher {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: var(--bg-alt); padding: 2px; border-radius: 999px;
+  border: 1px solid var(--border);
+}
+.theme-btn {
+  border: none; background: transparent; padding: 3px 10px;
+  font-size: 0.72rem; font-weight: 500; border-radius: 999px;
+  cursor: pointer; color: var(--muted); transition: background var(--transition), color var(--transition);
+}
+.theme-btn:hover { color: var(--ink); }
+.theme-btn.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+.masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0 12px; }
+.brand { display: inline-flex; align-items: center; gap: 14px; min-width: 0; }
+.brand-monogram {
+  width: 42px; height: 42px; border-radius: 8px;
+  background: var(--accent); color: #faf7f2;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.15rem;
+  display: grid; place-items: center; flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.16);
+}
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-title {
+  margin: 0; font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem); font-weight: 700;
+  line-height: 1.1; letter-spacing: -0.02em; color: var(--ink);
+}
+.brand-subtitle { font-size: 0.78rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.search-trigger {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 999px; padding: 8px 14px; color: var(--muted);
+  font-size: 0.84rem; cursor: pointer; flex-shrink: 0;
+  transition: border-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+.search-trigger:hover { border-color: var(--border-strong); color: var(--ink); box-shadow: var(--shadow-sm); }
+.search-kbd { font-size: 0.7rem; padding: 2px 6px; border-radius: 5px; background: var(--bg-alt); border: 1px solid var(--border); color: var(--muted); }
+
+.icon-btn {
+  border: none; background: transparent; width: 38px; height: 38px;
+  border-radius: 50%; display: inline-grid; place-items: center;
+  cursor: pointer; color: var(--ink-soft); transition: background var(--transition), color var(--transition);
+}
+.icon-btn:hover { background: var(--bg-alt); color: var(--ink); }
+.mobile-menu-btn { display: none; }
+
+/* Primary Navigation */
+.primary-nav { border-top: 1px solid var(--border); }
+.nav-inner ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.nav-inner ul::-webkit-scrollbar { display: none; }
+.nav-inner li a {
+  display: block; position: relative; padding: 11px 13px;
+  font-size: 0.84rem; font-weight: 500; color: var(--muted); white-space: nowrap;
+  transition: color var(--transition);
+}
+.nav-inner li:first-child a { padding-left: 0; }
+.nav-inner li a:hover { color: var(--ink); }
+.nav-inner li a.active { color: var(--accent); font-weight: 600; }
+.nav-inner li a.active::after {
+  content: ""; position: absolute; left: 13px; right: 13px; bottom: 0; height: 2px; background: var(--accent);
+}
+.nav-inner li:first-child a.active::after { left: 0; }
+
+@media (max-width: 820px) {
+  .mobile-menu-btn { display: inline-grid; }
+  .primary-nav { display: none; }
+  .search-trigger-label, .search-kbd { display: none; }
+  .search-trigger { width: 38px; height: 38px; padding: 0; justify-content: center; }
+  .utility-actions { display: none; }
+  .brand-monogram { width: 36px; height: 36px; font-size: 1rem; }
+}
+
+/* Mobile Drawer */
+.mobile-drawer { position: fixed; inset: 0; z-index: 150; pointer-events: none; opacity: 0; transition: opacity 0.25s ease; }
+.mobile-drawer.open { pointer-events: auto; opacity: 1; }
+.drawer-backdrop { position: absolute; inset: 0; background: rgba(15, 13, 11, 0.5); }
+.drawer-panel {
+  position: absolute; top: 0; left: 0; bottom: 0; width: min(310px, 84vw);
+  background: var(--surface); display: flex; flex-direction: column; padding: 20px;
+  transform: translateX(-100%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: var(--shadow-lg);
+}
+.mobile-drawer.open .drawer-panel { transform: translateX(0); }
+.drawer-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.drawer-links { display: flex; flex-direction: column; padding: 14px 0; gap: 2px; flex: 1; overflow-y: auto; }
+.drawer-links a { padding: 11px 12px; border-radius: var(--radius-sm); font-size: 0.96rem; font-weight: 500; color: var(--ink-soft); }
+.drawer-links a.active, .drawer-links a:hover { background: var(--accent-soft); color: var(--accent); }
+.drawer-footer { padding-top: 16px; border-top: 1px solid var(--border); }
+.drawer-label { margin: 0 0 8px; font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* Shared Badges & Typography */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--accent);
+}
+.lang-tag {
+  display: inline-flex; align-items: center; font-size: 0.68rem; font-weight: 600;
+  padding: 2px 7px; border-radius: 4px; background: var(--bg-alt); color: var(--muted);
+}
+.lang-tag.odia { background: var(--brass-soft); color: var(--brass); }
+.meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 0.78rem; color: var(--muted); }
+.meta-dot { opacity: 0.45; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 9px 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+  border: 1px solid transparent; cursor: pointer;
+  transition: transform var(--transition), background var(--transition), border-color var(--transition), color var(--transition);
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-outline { background: transparent; border-color: var(--border-strong); color: var(--ink); }
+.btn-outline:hover { background: var(--surface); border-color: var(--ink); }
+.btn-sm { padding: 7px 14px; font-size: 0.8rem; }
+
+/* Homepage Hero: Featured + Most Popular */
+.hero-section { padding: 36px 0 44px; border-bottom: 1px solid var(--border); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+
+.hero-feature { display: flex; flex-direction: column; gap: 16px; }
+.hero-img-wrap {
+  position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-md);
+  overflow: hidden; background: var(--bg-alt); box-shadow: var(--shadow-sm);
+}
+.hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+.hero-feature:hover .hero-img-wrap img { transform: scale(1.03); }
+.hero-title {
+  margin: 0; font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700;
+  line-height: 1.28; letter-spacing: -0.015em; color: var(--ink);
+  transition: color var(--transition);
+}
+.hero-title.odia { font-family: var(--font-body-or); line-height: 1.4; }
+.hero-feature:hover .hero-title { color: var(--accent); }
+.hero-excerpt { margin: 0; font-size: 1rem; line-height: 1.72; color: var(--ink-soft); }
+
+.hero-sidebar { display: flex; flex-direction: column; border-left: 1px solid var(--border); padding-left: 30px; }
+.sidebar-heading {
+  margin: 0 0 12px; font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink);
+  padding-bottom: 10px; border-bottom: 2px solid var(--ink);
+}
+.popular-item {
+  display: grid; grid-template-columns: minmax(0, 1fr) 92px;
+  gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--border); align-items: start;
+}
+.popular-item:last-of-type { border-bottom: none; }
+.popular-item-body { display: flex; flex-direction: column; gap: 6px; }
+.popular-item-title {
+  margin: 0; font-family: var(--font-display); font-size: 1.05rem;
+  font-weight: 600; line-height: 1.32; transition: color var(--transition);
+}
+.popular-item-title.odia { font-family: var(--font-body-or); font-size: 1rem; line-height: 1.42; }
+.popular-item:hover .popular-item-title { color: var(--accent); }
+.popular-item-thumb { width: 92px; height: 70px; border-radius: var(--radius-sm); overflow: hidden; background: var(--bg-alt); }
+.popular-item-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+
+.stats-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border);
+}
+.stat-cell { display: flex; flex-direction: column; }
+.stat-num { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; line-height: 1.1; color: var(--ink); }
+.stat-label { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-sidebar { border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 28px; }
+}
+
+/* Author Intro Strip */
+.author-strip { background: var(--surface); border-bottom: 1px solid var(--border); padding: 28px 0; }
+.author-strip-inner { display: flex; align-items: center; gap: 24px; }
+.author-avatar {
+  width: 78px; height: 78px; border-radius: 50%; object-fit: cover;
+  object-position: center top; flex-shrink: 0; border: 2px solid var(--border);
+}
+.author-strip-body { flex: 1; min-width: 0; }
+.author-strip-name { margin: 0 0 4px; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
+.author-strip-text { margin: 0; font-size: 0.92rem; color: var(--muted); line-height: 1.58; max-width: 72ch; }
+.author-strip-actions { display: flex; gap: 10px; flex-shrink: 0; }
+@media (max-width: 760px) {
+  .author-strip-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .author-avatar { width: 64px; height: 64px; }
+}
+
+/* Quick Category Filter Strip */
+.section-block { padding: 48px 0; }
+.section-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 12px 18px; padding-bottom: 14px; margin-bottom: 28px; border-bottom: 2px solid var(--ink);
+}
+.section-title { margin: 0; font-family: var(--font-display); font-size: clamp(1.4rem, 2.3vw, 1.9rem); font-weight: 600; letter-spacing: -0.015em; }
+.section-link { font-size: 0.84rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.section-link:hover { opacity: 0.78; }
+
+.category-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.pill-link {
+  display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 999px;
+  font-size: 0.82rem; font-weight: 500; background: var(--surface);
+  border: 1px solid var(--border); color: var(--ink-soft); transition: all var(--transition);
+}
+.pill-link:hover, .pill-link.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+/* Editorial Label / Search Archive Banner */
+.archive-banner { padding: 40px 0 28px; background: var(--surface-tint); border-bottom: 1px solid var(--border); }
+.archive-banner-title { margin: 8px 0 6px; font-family: var(--font-display); font-size: clamp(1.85rem, 3.2vw, 2.5rem); font-weight: 700; }
+.archive-banner-sub { margin: 0; font-size: 0.96rem; color: var(--muted); }
+
+/* Post Card Grid */
+.posts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+@media (max-width: 960px) { .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; } }
+@media (max-width: 600px) { .posts-grid { grid-template-columns: 1fr; gap: 24px; } }
+
+.post-card {
+  display: flex; flex-direction: column; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.post-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+.card-img-wrap { aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-alt); }
+.card-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.post-card:hover .card-img-wrap img { transform: scale(1.04); }
+.card-body { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 20px; flex: 1; }
+.card-title { margin: 0; font-family: var(--font-display); font-size: 1.18rem; font-weight: 600; line-height: 1.38; color: var(--ink); transition: color var(--transition); }
+.card-title.odia { font-family: var(--font-body-or); font-size: 1.13rem; line-height: 1.5; }
+.post-card:hover .card-title { color: var(--accent); }
+.card-excerpt {
+  margin: 0; font-size: 0.9rem; line-height: 1.62; color: var(--muted);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; flex: 1;
+}
+.card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 12px; margin-top: auto; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--muted);
+}
+.read-cta { color: var(--accent); font-weight: 600; }
+
+/* Pagination */
+.blog-pager {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border);
+}
+.pager-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: 999px; font-size: 0.86rem; font-weight: 600;
+  background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink);
+  transition: all var(--transition);
+}
+.pager-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* Single Article & Page Reader */
+.article-page { padding: 36px 0 64px; }
+.breadcrumb {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  font-size: 0.8rem; color: var(--muted); max-width: var(--reader-max); margin: 0 auto 22px;
+}
+.breadcrumb a:hover { color: var(--accent); }
+.article-header { max-width: var(--reader-max); margin: 0 auto 28px; }
+.article-title {
+  margin: 12px 0 16px; font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.6vw, 2.7rem); font-weight: 700;
+  line-height: 1.28; letter-spacing: -0.015em; color: var(--ink);
+}
+.article-title.odia { font-family: var(--font-body-or); line-height: 1.42; }
+
+.article-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 14px; padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.article-byline { display: flex; align-items: center; gap: 12px; }
+.byline-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: center top; border: 1px solid var(--border); }
+.byline-name { font-weight: 600; font-size: 0.88rem; }
+.byline-sub { font-size: 0.78rem; color: var(--muted); }
+
+.reader-tools { display: flex; align-items: center; gap: 6px; }
+.tool-btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink-soft);
+  padding: 5px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+.tool-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.article-content {
+  max-width: var(--reader-max); margin: 0 auto;
+  font-family: var(--font-body-en); font-size: var(--reader-font-size);
+  line-height: 1.85; color: var(--ink-soft);
+}
+.article-content.odia { font-family: var(--font-body-or); line-height: 1.98; }
+.article-content p, .article-content div { font-family: inherit !important; color: inherit !important; background: transparent !important; }
+.article-content p { margin: 0 0 1.25em; }
+.article-content span { font-family: inherit !important; color: inherit !important; background: transparent !important; font-size: inherit !important; }
+.article-content img { max-width: 100%; height: auto; border-radius: var(--radius-sm); margin: 1.4em auto; box-shadow: var(--shadow-sm); }
+.article-content h2, .article-content h3, .article-content h4 { font-family: var(--font-display); color: var(--ink); margin: 1.6em 0 0.55em; line-height: 1.35; }
+.article-content blockquote {
+  margin: 1.5em 0; padding: 14px 20px; border-left: 3px solid var(--accent);
+  background: var(--surface-tint); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-style: italic; color: var(--ink);
+}
+.article-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.article-content iframe { max-width: 100%; border-radius: var(--radius-sm); }
+.article-content .separator { margin: 1.4em 0; }
+
+/* Restyle Alochana Hubhopper Podcast Player to match theme */
+.article-content .audio-box { background: var(--surface) !important; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px 18px !important; margin: 16px 0; }
+.article-content #playlist { border-color: var(--border) !important; border-radius: var(--radius-sm); max-width: 100% !important; width: 100% !important; }
+.article-content #playlist li { border-color: var(--border) !important; text-transform: none !important; }
+.article-content #playlist li span { color: var(--ink) !important; font-family: var(--font-body-or) !important; padding: 13px 16px !important; width: 100% !important; }
+.article-content #playlist li.active span { background: var(--accent) !important; color: #fff !important; }
+
+/* Share Box */
+.article-footer-box {
+  max-width: var(--reader-max); margin: 40px auto 0; padding: 20px 24px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+}
+.share-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.post-labels-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Restyle Native Blogger Comments */
+.comments-wrap { max-width: var(--reader-max); margin: 44px auto 0; padding-top: 28px; border-top: 1px solid var(--border); }
+.comments h4, .comments-title { font-family: var(--font-display); font-size: 1.3rem; margin: 0 0 18px; color: var(--ink); }
+.comment-list, .comments .comments-content ol { list-style: none; padding: 0; margin: 0; }
+.comment { padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 12px; }
+.comment-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 0.85rem; }
+.comment-header .user { font-weight: 700; color: var(--ink); }
+.comment-header .datetime { font-size: 0.75rem; color: var(--muted); margin-left: auto; }
+.comment-content { margin: 0; font-size: 0.94rem; line-height: 1.65; color: var(--ink-soft); }
+.comment-actions a { font-size: 0.76rem; color: var(--accent); font-weight: 600; margin-right: 12px; }
+.comment-replies { margin-top: 12px; padding-left: 18px; border-left: 2px solid var(--border); }
+.avatar-image-container { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; float: left; margin-right: 12px; border: 1px solid var(--border); }
+.comment-block { overflow: hidden; }
+.comment-form { margin-top: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; }
+.comment-form iframe { width: 100%; border: none; }
+
+/* Blogger Contact Form Polish */
+.contact-form-widget input[type="text"],
+.contact-form-widget textarea {
+  width: 100%; padding: 11px 14px; margin-bottom: 12px;
+  border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+  background: var(--bg); color: var(--ink); font-size: 0.94rem;
+}
+.contact-form-widget input[type="button"],
+.contact-form-widget input[type="submit"] {
+  padding: 10px 22px; border-radius: 999px; border: none;
+  background: var(--accent); color: #fff; font-weight: 600; cursor: pointer;
+}
+.contact-form-widget input[type="button"]:hover { background: var(--accent-hover); }
+
+/* Search Modal */
+.search-modal { position: fixed; inset: 0; z-index: 200; display: none; align-items: flex-start; justify-content: center; padding: 10vh 16px 24px; }
+.search-modal.open { display: flex; }
+.search-backdrop { position: absolute; inset: 0; background: rgba(15, 13, 11, 0.56); backdrop-filter: blur(4px); }
+.search-dialog {
+  position: relative; width: 100%; max-width: 660px; max-height: 76vh;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.search-input-row { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--border); color: var(--muted); }
+.search-input-row input { flex: 1; border: none; background: transparent; font-size: 1rem; color: var(--ink); outline: none; }
+.search-esc { font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border); }
+.search-results { overflow-y: auto; padding: 8px; }
+.search-result-item { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: var(--radius-sm); cursor: pointer; transition: background var(--transition); }
+.search-result-item:hover { background: var(--accent-soft); }
+.search-result-title { font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--ink); }
+.search-result-meta { font-size: 0.76rem; color: var(--muted); }
+
+/* Footer */
+.site-footer { background: var(--bg-alt); border-top: 1px solid var(--border-strong); margin-top: 40px; }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 1fr); gap: 36px; padding: 48px 0 36px; }
+.footer-title { font-size: 1.45rem; margin-bottom: 10px; }
+.footer-bio { margin: 0 0 18px; font-size: 0.9rem; color: var(--muted); max-width: 48ch; line-height: 1.62; }
+.social-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.social-chip {
+  display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border); font-size: 0.78rem; font-weight: 500;
+  color: var(--ink-soft); transition: border-color var(--transition), color var(--transition);
+}
+.social-chip:hover { border-color: var(--accent); color: var(--accent); }
+.footer-heading { margin: 0 0 14px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+.footer-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; font-size: 0.88rem; color: var(--muted); }
+.footer-list a:hover { color: var(--accent); }
+.footer-bottom { border-top: 1px solid var(--border); padding: 18px 0; font-size: 0.8rem; color: var(--muted); }
+.footer-bottom-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.footer-bottom p { margin: 0; }
+@media (max-width: 780px) { .footer-grid { grid-template-columns: 1fr; gap: 28px; } }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--ink); color: var(--bg); padding: 10px 20px; border-radius: 999px;
+  font-size: 0.84rem; font-weight: 500; box-shadow: var(--shadow-lg);
+  opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 260;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Keep hidden utility section tucked away cleanly */
+#hidden-widgets { display: none; }
+  ]]></b:skin>
+</head>
+
+<body>
+  <div aria-hidden='true' class='reading-progress' id='reading-progress'/>
+
+  <!-- ===================================================================== -->
+  <!-- SITE HEADER & MASTHEAD                                                -->
+  <!-- ===================================================================== -->
+  <header class='site-header' id='site-header'>
+    <div class='utility-bar'>
+      <div class='container utility-inner'>
+        <span class='utility-meta' id='utility-dateline'>Odisha &#183; Bilingual Journal (&#2835;&#2849;&#2879;&#2822; / English)</span>
+        <div class='utility-actions'>
+          <div aria-label='Reading theme' class='theme-switcher' role='group'>
+            <button class='theme-btn' data-set-theme='paper' type='button'>Paper</button>
+            <button class='theme-btn' data-set-theme='sepia' type='button'>Sepia</button>
+            <button class='theme-btn' data-set-theme='ink' type='button'>Ink</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class='masthead'>
+      <div class='container masthead-inner'>
+        <button aria-controls='mobile-drawer' aria-expanded='false' aria-label='Open menu' class='icon-btn mobile-menu-btn' id='mobile-menu-btn' type='button'>
+          <svg fill='none' height='22' stroke='currentColor' stroke-linecap='round' stroke-width='1.8' viewBox='0 0 24 24' width='22'><line x1='3' x2='21' y1='6' y2='6'/><line x1='3' x2='21' y1='12' y2='12'/><line x1='3' x2='21' y1='18' y2='18'/></svg>
+        </button>
+
+        <b:section class='header-brand-sec' id='main-logo' maxwidgets='1' showaddelement='no'>
+          <b:widget id='Header1' locked='true' title='A P Subhakanta (Header)' type='Header' version='2' visible='true'>
+            <b:includable id='main'>
+              <a class='brand' expr:href='data:blog.homepageUrl'>
+                <span aria-hidden='true' class='brand-monogram'>AP</span>
+                <span class='brand-text'>
+                  <b:if cond='data:view.isHomepage'>
+                    <h1 class='brand-title'><data:title/></h1>
+                  <b:else/>
+                    <span class='brand-title'><data:title/></span>
+                  </b:if>
+                  <span class='brand-subtitle'>&#2831; &#2858;&#2879; &#2870;&#2881;&#2855;&#2837;&#2878;&#2856;&#2893;&#2852; &#183; Essays, History &amp; Podcast</span>
+                </span>
+              </a>
+            </b:includable>
+          </b:widget>
+        </b:section>
+
+        <button aria-label='Search blog' class='search-trigger' id='search-trigger' type='button'>
+          <svg fill='none' height='17' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='17'><circle cx='11' cy='11' r='8'/><line x1='21' x2='16.65' y1='21' y2='16.65'/></svg>
+          <span class='search-trigger-label'>Search essays&#8230;</span>
+          <kbd class='search-kbd'>&#8984;K</kbd>
+        </button>
+      </div>
+    </div>
+
+    <nav aria-label='Primary navigation' class='primary-nav'>
+      <div class='container nav-inner'>
+        <b:section id='main-menu' maxwidgets='1' showaddelement='no'>
+          <b:widget id='LinkList155' locked='false' title='Main Menu' type='LinkList' version='2' visible='true'>
+            <b:includable id='main'>
+              <ul id='primary-nav-list'>
+                <b:loop values='data:links' var='link'>
+                  <li><a expr:href='data:link.target'><data:link.name/></a></li>
+                </b:loop>
+              </ul>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div aria-hidden='true' class='mobile-drawer' id='mobile-drawer'>
+    <div class='drawer-backdrop' id='drawer-backdrop'/>
+    <aside aria-label='Navigation menu' class='drawer-panel' role='dialog'>
+      <div class='drawer-header'>
+        <span class='brand-title' style='font-size:1.3rem;'>A P Subhakanta</span>
+        <button aria-label='Close menu' class='icon-btn' id='drawer-close-btn' type='button'>
+          <svg fill='none' height='22' stroke='currentColor' stroke-linecap='round' stroke-width='1.8' viewBox='0 0 24 24' width='22'><line x1='18' x2='6' y1='6' y2='18'/><line x1='6' x2='18' y1='6' y2='18'/></svg>
+        </button>
+      </div>
+      <nav class='drawer-links' id='drawer-links'/>
+      <div class='drawer-footer'>
+        <p class='drawer-label'>Reading Theme</p>
+        <div class='theme-switcher'>
+          <button class='theme-btn' data-set-theme='paper' type='button'>Paper</button>
+          <button class='theme-btn' data-set-theme='sepia' type='button'>Sepia</button>
+          <button class='theme-btn' data-set-theme='ink' type='button'>Ink</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- HOMEPAGE HERO: FEATURED STORY + MOST POPULAR SIDEBAR                  -->
+  <!-- ===================================================================== -->
+  <b:if cond='data:view.isHomepage'>
+    <section class='hero-section'>
+      <div class='container hero-grid'>
+        <b:section id='feat-sec' maxwidgets='1' showaddelement='yes'>
+          <b:widget id='FeaturedPost1' locked='false' title='Featured Post' type='FeaturedPost' version='2' visible='true'>
+            <b:includable id='main'>
+              <b:loop values='data:posts' var='post'>
+                <a class='hero-feature' expr:href='data:post.url'>
+                  <b:if cond='data:post.featuredImage'>
+                    <div class='hero-img-wrap'>
+                      <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 1200, &quot;16:10&quot;)'/>
+                    </div>
+                  </b:if>
+                  <div class='meta-line'>
+                    <span class='eyebrow'>Featured <b:if cond='data:post.labels.any'>&#183; <data:post.labels.first.name/></b:if></span>
+                    <span class='meta-dot'>&#8226;</span>
+                    <span><data:post.date/></span>
+                  </div>
+                  <h2 class='hero-title js-detect-odia'><data:post.title/></h2>
+                  <p class='hero-excerpt'><b:eval expr='snippet(data:post.snippets.long, { length: 240, links: false, linebreaks: false })'/></p>
+                  <div><span class='btn btn-primary btn-sm'>Read Full Essay &#8594;</span></div>
+                </a>
+              </b:loop>
+            </b:includable>
+          </b:widget>
+        </b:section>
+
+        <aside aria-label='Most popular posts' class='hero-sidebar'>
+          <h2 class='sidebar-heading'>Most Popular</h2>
+          <b:section id='main-widgets' maxwidgets='3' showaddelement='yes'>
+            <b:widget id='PopularPosts1' locked='false' title='Most Popular' type='PopularPosts' version='2' visible='true'>
+              <b:includable id='main'>
+                <b:loop values='data:posts' var='post'>
+                  <a class='popular-item' expr:href='data:post.url'>
+                    <div class='popular-item-body'>
+                      <b:if cond='data:post.labels.any'>
+                        <span class='eyebrow'><data:post.labels.first.name/></span>
+                      </b:if>
+                      <h3 class='popular-item-title js-detect-odia'><data:post.title/></h3>
+                      <span class='meta-line'><data:post.date/></span>
+                    </div>
+                    <b:if cond='data:post.featuredImage'>
+                      <div class='popular-item-thumb'>
+                        <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 320)' loading='lazy'/>
+                      </div>
+                    </b:if>
+                  </a>
+                </b:loop>
+              </b:includable>
+            </b:widget>
+          </b:section>
+
+          <div class='stats-strip'>
+            <div class='stat-cell'>
+              <span class='stat-num' id='stat-posts'>63</span>
+              <span class='stat-label'>Published Essays</span>
+            </div>
+            <div class='stat-cell'>
+              <span class='stat-num'>15</span>
+              <span class='stat-label'>Podcast Episodes</span>
+            </div>
+            <div class='stat-cell'>
+              <span class='stat-num'>22</span>
+              <span class='stat-label'>Odisha Profiles</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Author Introduction Strip (preserves existing Image150 widget) -->
+    <section class='author-strip'>
+      <div class='container author-strip-inner'>
+        <b:section id='intro-section' maxwidgets='1' showaddelement='no'>
+          <b:widget id='Image150' locked='false' title='Author Photo' type='Image' version='2' visible='true'>
+            <b:includable id='main'>
+              <img class='author-avatar' expr:alt='data:blog.title' expr:src='data:sourceUrl'/>
+            </b:includable>
+          </b:widget>
+        </b:section>
+        <div class='author-strip-body'>
+          <h2 class='author-strip-name'>A P Subhakanta Samal</h2>
+          <p class='author-strip-text'>AP Subhakanta Samal is an Indian writer and entrepreneur from Odisha. He is the founder of Shubhdristi Odia e-Magazine, Ama Janajaati e-Magazine, and co-founder of Abhilasha Hindi e-Magazine. Alochana with AP is his podcast, where he discusses the Indian education system, history, and cultures of Odisha.</p>
+        </div>
+        <div class='author-strip-actions'>
+          <a class='btn btn-outline btn-sm' href='/p/about.html'>About</a>
+          <a class='btn btn-outline btn-sm' href='/p/contact.html'>Contact</a>
+        </div>
+      </div>
+    </section>
+  </b:if>
+
+  <!-- Label / Search Archive Header -->
+  <b:if cond='data:view.isLabelSearch'>
+    <section class='archive-banner'>
+      <div class='container'>
+        <span class='eyebrow'>Category Archive</span>
+        <h1 class='archive-banner-title'><data:view.search.label/></h1>
+        <p class='archive-banner-sub'>Exploring all published essays and profiles filed under <data:view.search.label/>.</p>
+      </div>
+    </section>
+  <b:elseif cond='data:view.isSearch'/>
+    <section class='archive-banner'>
+      <div class='container'>
+        <span class='eyebrow'>Search Results</span>
+        <h1 class='archive-banner-title'>&#8220;<data:view.search.query/>&#8221;</h1>
+        <p class='archive-banner-sub'>Matching articles from A P Subhakanta&#8217;s archive.</p>
+      </div>
+    </section>
+  <b:elseif cond='data:view.isArchive'/>
+    <section class='archive-banner'>
+      <div class='container'>
+        <span class='eyebrow'>Chronological Archive</span>
+        <h1 class='archive-banner-title'><data:view.title.escaped/></h1>
+      </div>
+    </section>
+  </b:if>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN BLOG CONTENT (Grids on Index / Full Reader on Posts & Pages)     -->
+  <!-- ===================================================================== -->
+  <main id='main-content'>
+    <b:section id='main' maxwidgets='1' showaddelement='no'>
+      <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+        <b:includable id='main'>
+
+          <!-- INDEX / LABEL / SEARCH CARD GRID -->
+          <b:if cond='data:view.isMultipleItems'>
+            <section class='section-block'>
+              <div class='container'>
+                <div class='section-head'>
+                  <h2 class='section-title'>
+                    <b:if cond='data:view.isHomepage'>Recent Essays &amp; Commentary
+                    <b:else/>Articles</b:if>
+                  </h2>
+                  <a class='section-link' href='/p/alochana-with-ap.html'>Listen to Podcast &#8594;</a>
+                </div>
+
+                <div class='category-pills'>
+                  <a expr:class='data:view.isHomepage ? "pill-link active" : "pill-link"' href='/'>All</a>
+                  <a expr:class='data:view.search.label == "Columns" ? "pill-link active" : "pill-link"' href='/search/label/Columns'>Columns</a>
+                  <a expr:class='data:view.search.label == "Personalities of Odisha" ? "pill-link active" : "pill-link"' href='/search/label/Personalities%20of%20Odisha'>Personalities of Odisha</a>
+                  <a expr:class='data:view.search.label == "Film Review" ? "pill-link active" : "pill-link"' href='/search/label/Film%20Review'>Film Reviews</a>
+                  <a class='pill-link' href='/p/alochana-with-ap.html'>Alochana Podcast</a>
+                </div>
+
+                <div class='posts-grid'>
+                  <b:loop values='data:posts' var='post'>
+                    <a class='post-card' expr:href='data:post.url'>
+                      <b:if cond='data:post.featuredImage'>
+                        <div class='card-img-wrap'>
+                          <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, &quot;16:10&quot;)' loading='lazy'/>
+                        </div>
+                      </b:if>
+                      <div class='card-body'>
+                        <div class='meta-line'>
+                          <b:if cond='data:post.labels.any'>
+                            <span class='eyebrow'><data:post.labels.first.name/></span>
+                          <b:else/>
+                            <span class='eyebrow'>Essay</span>
+                          </b:if>
+                          <span class='lang-tag js-lang-badge'/>
+                        </div>
+                        <h3 class='card-title js-detect-odia'><data:post.title/></h3>
+                        <p class='card-excerpt'><b:eval expr='snippet(data:post.body, { length: 185, links: false, linebreaks: false })'/></p>
+                        <div class='card-footer'>
+                          <span><data:post.date/></span>
+                          <span class='read-cta'>Read &#8594;</span>
+                        </div>
+                      </div>
+                    </a>
+                  </b:loop>
+                </div>
+
+                <!-- Pagination -->
+                <b:if cond='data:olderPageUrl or data:newerPageUrl'>
+                  <nav aria-label='Pagination' class='blog-pager'>
+                    <b:if cond='data:newerPageUrl'>
+                      <a class='pager-btn' expr:href='data:newerPageUrl'>&#8592; Newer Posts</a>
+                    <b:else/>
+                      <span/>
+                    </b:if>
+                    <b:if cond='data:olderPageUrl'>
+                      <a class='pager-btn' expr:href='data:olderPageUrl'>Older Posts &#8594;</a>
+                    </b:if>
+                  </nav>
+                </b:if>
+              </div>
+            </section>
+
+          <!-- SINGLE POST OR STATIC PAGE READER -->
+          <b:else/>
+            <b:loop values='data:posts' var='post'>
+              <article class='article-page' id='article-root'>
+                <div class='container'>
+                  <nav aria-label='Breadcrumb' class='breadcrumb'>
+                    <a href='/'>Home</a>
+                    <span>/</span>
+                    <b:if cond='data:post.labels.any'>
+                      <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a>
+                      <span>/</span>
+                    </b:if>
+                    <span><data:post.title/></span>
+                  </nav>
+
+                  <header class='article-header'>
+                    <div class='meta-line'>
+                      <b:if cond='data:post.labels.any'>
+                        <b:loop values='data:post.labels' var='label'>
+                          <a class='eyebrow' expr:href='data:label.url'><data:label.name/></a>
+                        </b:loop>
+                      </b:if>
+                      <span class='lang-tag js-lang-badge'/>
+                    </div>
+                    <h1 class='article-title js-detect-odia'><data:post.title/></h1>
+
+                    <b:if cond='data:view.isPost'>
+                      <div class='article-meta-bar'>
+                        <div class='article-byline'>
+                          <div>
+                            <div class='byline-name'><data:post.author.name/></div>
+                            <div class='byline-sub'><data:post.date/> &#183; <span id='reading-time'>Reading&#8230;</span></div>
+                          </div>
+                        </div>
+                        <div aria-label='Reading tools' class='reader-tools'>
+                          <button class='tool-btn' id='font-dec-btn' title='Decrease text size' type='button'>A&#8722;</button>
+                          <button class='tool-btn' id='font-inc-btn' title='Increase text size' type='button'>A+</button>
+                          <button class='tool-btn' id='copy-link-btn' title='Copy link' type='button'>Copy Link</button>
+                        </div>
+                      </div>
+                    </b:if>
+                  </header>
+
+                  <div class='article-content js-detect-odia' id='article-body'>
+                    <data:post.body/>
+                  </div>
+
+                  <b:if cond='data:view.isPost'>
+                    <div class='article-footer-box'>
+                      <div class='share-actions'>
+                        <a class='btn btn-outline btn-sm' data-share='whatsapp' href='#' rel='noopener noreferrer' target='_blank'>Share on WhatsApp</a>
+                        <a class='btn btn-outline btn-sm' data-share='x' href='#' rel='noopener noreferrer' target='_blank'>Post on X</a>
+                        <a class='btn btn-outline btn-sm' data-share='facebook' href='#' rel='noopener noreferrer' target='_blank'>Facebook</a>
+                      </div>
+                      <b:if cond='data:post.labels.any'>
+                        <div class='post-labels-row'>
+                          <b:loop values='data:post.labels' var='label'>
+                            <a class='pill-link' expr:href='data:label.url' style='padding:4px 10px;font-size:0.74rem;'><data:label.name/></a>
+                          </b:loop>
+                        </div>
+                      </b:if>
+                    </div>
+
+                    <!-- Comments -->
+                    <b:if cond='data:post.allowComments'>
+                      <div class='comments-wrap' id='comments'>
+                        <h2 class='comments-title'>Reader Comments (<data:post.numberOfComments/>)</h2>
+                        <b:include data='post' name='threadedComments'/>
+                      </div>
+                    </b:if>
+
+                    <nav aria-label='Adjacent posts' class='blog-pager' style='max-width:var(--reader-max);margin:40px auto 0;'>
+                      <b:if cond='data:olderPageUrl'>
+                        <a class='pager-btn' expr:href='data:olderPageUrl'>&#8592; Older Essay</a>
+                      <b:else/>
+                        <span/>
+                      </b:if>
+                      <b:if cond='data:newerPageUrl'>
+                        <a class='pager-btn' expr:href='data:newerPageUrl'>Newer Essay &#8594;</a>
+                      </b:if>
+                    </nav>
+                  </b:if>
+                </div>
+              </article>
+            </b:loop>
+          </b:if>
+        </b:includable>
+
+        <!-- Minimal required threadedComments support -->
+        <b:includable id='threadedComments' var='post'>
+          <div class='comments' id='comments-block'>
+            <div class='comments-content'>
+              <b:if cond='data:post.embedCommentForm'>
+                <b:include data='post' name='threadedCommentJs'/>
+              </b:if>
+              <div id='comment-holder'>
+                <data:post.commentHtml/>
+              </div>
+            </div>
+            <p class='comment-footer'>
+              <b:if cond='data:post.allowNewComments'>
+                <b:include data='post' name='threadedCommentForm'/>
+              </b:if>
+            </p>
+          </div>
+        </b:includable>
+
+        <b:includable id='threadedCommentForm' var='post'>
+          <div class='comment-form'>
+            <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+            <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;160px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+            <data:post.cmtfpIframe/>
+            <script type='text/javascript'>BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);</script>
+          </div>
+        </b:includable>
+
+        <b:includable id='threadedCommentJs' var='post'>
+          <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+          <b:template-script inline='true' name='threaded_comments'/>
+          <script type='text/javascript'>
+            blogger.widgets.blog.initThreadedComments(
+              <data:post.commentJso/>,
+              <data:post.commentMsgs/>,
+              <data:post.commentConfig/>);
+          </script>
+        </b:includable>
+      </b:widget>
+    </b:section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class='site-footer'>
+    <div class='container footer-grid'>
+      <div class='footer-brand'>
+        <div class='brand-title footer-title'>A P Subhakanta</div>
+        <p class='footer-bio'>Writer, educator, and founder of Shubhdristi Odia e-Magazine &amp; Ama Janajaati e-Magazine. Host of Alochana with A P podcast.</p>
+        <b:section id='social-links' maxwidgets='1' showaddelement='yes'>
+          <b:widget id='LinkList154' locked='false' title='Social Links' type='LinkList' version='2' visible='true'>
+            <b:includable id='main'>
+              <div class='social-row'>
+                <b:loop values='data:links' var='link'>
+                  <a class='social-chip' expr:href='data:link.target' rel='noopener noreferrer' target='_blank'>
+                    <b:if cond='data:link.name != &quot;&quot;'><data:link.name/><b:else/><data:link.target/></b:if> &#8599;
+                  </a>
+                </b:loop>
+                <a class='social-chip' href='https://www.shubhdristi.in/' rel='noopener noreferrer' target='_blank'>Shubhdristi &#8599;</a>
+              </div>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </div>
+
+      <div class='footer-col'>
+        <h3 class='footer-heading'>Sections</h3>
+        <ul class='footer-list'>
+          <li><a href='/search/label/Columns'>Columns</a></li>
+          <li><a href='/search/label/Personalities%20of%20Odisha'>Personalities of Odisha</a></li>
+          <li><a href='/search/label/Film%20Review'>Film Reviews</a></li>
+          <li><a href='/p/alochana-with-ap.html'>Alochana with A P</a></li>
+        </ul>
+      </div>
+
+      <div class='footer-col'>
+        <h3 class='footer-heading'>Information</h3>
+        <b:section id='footer-section' maxwidgets='1' showaddelement='yes'>
+          <b:widget id='LinkList158' locked='false' title='Footer Menu' type='LinkList' version='2' visible='true'>
+            <b:includable id='main'>
+              <ul class='footer-list'>
+                <b:loop values='data:links' var='link'>
+                  <li><a expr:href='data:link.target'><data:link.name/></a></li>
+                </b:loop>
+              </ul>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </div>
+    </div>
+
+    <div class='footer-bottom'>
+      <div class='container footer-bottom-inner'>
+        <p>All Rights Reserved &#169; 2018 &#8211; 2026 A P Subhakanta</p>
+        <p>Powered by Blogger &#183; Designed for Bilingual Reading</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hidden legacy ContactForm widget container preserved for Blogger compatibility -->
+  <div id='hidden-widgets'>
+    <b:section id='hidden-sec' maxwidgets='2' showaddelement='yes'>
+      <b:widget id='ContactForm1' locked='false' title='Contact Form' type='ContactForm' version='2' visible='true'/>
+    </b:section>
+  </div>
+
+  <!-- Live Search Modal (queries native Blogger JSON feed) -->
+  <div aria-hidden='true' aria-label='Search blog archive' aria-modal='true' class='search-modal' id='search-modal' role='dialog'>
+    <div class='search-backdrop' id='search-backdrop'/>
+    <div class='search-dialog'>
+      <div class='search-input-row'>
+        <svg fill='none' height='20' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='20'><circle cx='11' cy='11' r='8'/><line x1='21' x2='16.65' y1='21' y2='16.65'/></svg>
+        <input autocomplete='off' id='global-search-input' placeholder='Search essays in Odia or English&#8230;' type='search'/>
+        <button aria-label='Close search' class='icon-btn' id='search-close-btn' type='button'><span class='search-esc'>ESC</span></button>
+      </div>
+      <div class='search-results' id='global-search-results'/>
+    </div>
+  </div>
+
+  <div aria-live='polite' class='toast' id='toast' role='status'/>
+
+  <!-- ===================================================================== -->
+  <!-- THEME ENHANCEMENTS (Native Blogger Feeds, Themes, Reader Tools)       -->
+  <!-- ===================================================================== -->
+  <script type='text/javascript'>
+    //<![CDATA[
+    (function () {
+      "use strict";
+
+      function showToast(msg) {
+        var el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._t);
+        el._t = setTimeout(function () { el.classList.remove("show"); }, 2500);
+      }
+
+      function isOdia(str) {
+        var matches = (str || "").match(/[\u0B00-\u0B7F]/g);
+        return matches && matches.length >= 3;
+      }
+
+      // 1. Dateline
+      var dl = document.getElementById("utility-dateline");
+      if (dl) {
+        var dStr = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        dl.textContent = dStr + " \u00B7 Odisha \u00B7 \u0B13\u0B21\u0B3C\u0B3F\u0B06 & English";
+      }
+
+      // 2. Theme Switcher (Paper / Sepia / Ink)
+      function applyTheme(t) {
+        if (t !== "paper" && t !== "sepia" && t !== "ink") t = "paper";
+        document.documentElement.setAttribute("data-theme", t);
+        try { localStorage.setItem("ap_theme", t); } catch (e) {}
+        document.querySelectorAll("[data-set-theme]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-set-theme") === t);
+        });
+      }
+      applyTheme((function(){ try { return localStorage.getItem("ap_theme"); } catch(e){ return "paper"; } })() || "paper");
+      document.querySelectorAll("[data-set-theme]").forEach(function (btn) {
+        btn.addEventListener("click", function () { applyTheme(btn.getAttribute("data-set-theme")); });
+      });
+
+      // 3. Auto-detect Odia Typography & Badges
+      document.querySelectorAll(".js-detect-odia").forEach(function (el) {
+        if (isOdia(el.textContent)) el.classList.add("odia");
+      });
+      document.querySelectorAll(".js-lang-badge").forEach(function (badge) {
+        var scope = badge.closest(".post-card, .article-header") || document;
+        var titleEl = scope.querySelector("h1, h2, h3");
+        var odia = titleEl && isOdia(titleEl.textContent);
+        badge.textContent = odia ? "\u0B13\u0B21\u0B3C\u0B3F\u0B06" : "English";
+        if (odia) badge.classList.add("odia");
+      });
+
+      // 4. Clean social link labels if Blogger LinkList had empty labels
+      document.querySelectorAll(".social-chip").forEach(function (a) {
+        var href = (a.getAttribute("href") || "").toLowerCase();
+        if (a.textContent.indexOf("http") !== -1) {
+          if (href.indexOf("facebook") !== -1) a.textContent = "Facebook \u2197";
+          else if (href.indexOf("twitter") !== -1 || href.indexOf("x.com") !== -1) a.textContent = "X (Twitter) \u2197";
+          else if (href.indexOf("instagram") !== -1) a.textContent = "Instagram \u2197";
+          else if (href.indexOf("youtube") !== -1) a.textContent = "YouTube \u2197";
+        }
+      });
+
+      // 5. Mark active nav item + clone links into mobile drawer
+      var curPath = window.location.pathname;
+      var navList = document.getElementById("primary-nav-list");
+      var drawerLinks = document.getElementById("drawer-links");
+      if (navList) {
+        navList.querySelectorAll("a").forEach(function (a) {
+          try {
+            var linkPath = new URL(a.href, window.location.origin).pathname;
+            if (linkPath === curPath || (curPath === "/" && (linkPath === "/" || linkPath === ""))) {
+              a.classList.add("active");
+            }
+          } catch (e) {}
+          if (drawerLinks) {
+            var clone = a.cloneNode(true);
+            drawerLinks.appendChild(clone);
+          }
+        });
+      }
+
+      // Mobile drawer controls
+      var drawer = document.getElementById("mobile-drawer");
+      var menuBtn = document.getElementById("mobile-menu-btn");
+      function closeDrawer() {
+        if (!drawer) return;
+        drawer.classList.remove("open");
+        drawer.setAttribute("aria-hidden", "true");
+        if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+      }
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener("click", function () {
+          drawer.classList.add("open");
+          drawer.setAttribute("aria-hidden", "false");
+          menuBtn.setAttribute("aria-expanded", "true");
+        });
+      }
+      var closeDBtn = document.getElementById("drawer-close-btn");
+      var dBackdrop = document.getElementById("drawer-backdrop");
+      if (closeDBtn) closeDBtn.addEventListener("click", closeDrawer);
+      if (dBackdrop) dBackdrop.addEventListener("click", closeDrawer);
+
+      // 6. Article Reader Tools (Reading time, A-/A+, Copy Link, Progress bar)
+      var articleBody = document.getElementById("article-body");
+      var rtEl = document.getElementById("reading-time");
+      if (articleBody && rtEl) {
+        var words = (articleBody.textContent || "").trim().split(/\s+/).filter(Boolean).length;
+        var mins = Math.max(1, Math.round(words / 180));
+        rtEl.textContent = mins + " min read \u00B7 " + words + " words";
+      }
+
+      var curSize = parseFloat((function(){ try { return localStorage.getItem("ap_font_size"); } catch(e){ return 1.15; } })()) || 1.15;
+      function setFS(s) {
+        curSize = Math.min(1.48, Math.max(0.95, Number(s.toFixed(2))));
+        document.documentElement.style.setProperty("--reader-font-size", curSize + "rem");
+        try { localStorage.setItem("ap_font_size", String(curSize)); } catch (e) {}
+        showToast("Text size: " + Math.round((curSize * 100) / 1.15) + "%");
+      }
+      var decBtn = document.getElementById("font-dec-btn");
+      var incBtn = document.getElementById("font-inc-btn");
+      if (decBtn) decBtn.addEventListener("click", function () { setFS(curSize - 0.08); });
+      if (incBtn) incBtn.addEventListener("click", function () { setFS(curSize + 0.08); });
+
+      var copyBtn = document.getElementById("copy-link-btn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(window.location.href).then(function () {
+              showToast("Link copied to clipboard");
+            });
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-share]").forEach(function (a) {
+        var target = a.getAttribute("data-share");
+        var u = encodeURIComponent(window.location.href);
+        var t = encodeURIComponent(document.title);
+        if (target === "whatsapp") a.href = "https://wa.me/?text=" + encodeURIComponent(document.title + " " + window.location.href);
+        else if (target === "x") a.href = "https://twitter.com/intent/tweet?text=" + t + "&url=" + u;
+        else if (target === "facebook") a.href = "https://www.facebook.com/sharer/sharer.php?u=" + u;
+      });
+
+      var prog = document.getElementById("reading-progress");
+      var artRoot = document.getElementById("article-root");
+      if (prog && artRoot) {
+        window.addEventListener("scroll", function () {
+          var total = Math.max(1, artRoot.scrollHeight - window.innerHeight * 0.7);
+          var pct = Math.min(100, Math.max(0, (window.scrollY / total) * 100));
+          prog.style.width = pct + "%";
+        }, { passive: true });
+      }
+
+      // 7. Upgrade any small Blogger /s72-c/ image thumbnails to crisp w640
+      document.querySelectorAll("img").forEach(function (img) {
+        var s = img.getAttribute("src") || "";
+        if (s.indexOf("/s72-c/") !== -1) {
+          img.setAttribute("src", s.replace("/s72-c/", "/w640/"));
+        }
+      });
+
+      // 8. Fetch live total post count from native Blogger JSON feed
+      var statPosts = document.getElementById("stat-posts");
+      if (statPosts && window.fetch) {
+        fetch("/feeds/posts/default?alt=json&max-results=0")
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            var total = d && d.feed && d.feed.openSearch$totalResults && d.feed.openSearch$totalResults.$t;
+            if (total) statPosts.textContent = total;
+          })
+          .catch(function () {});
+      }
+
+      // 9. Instant Global Search Modal (uses native Blogger feed — always live!)
+      var modal = document.getElementById("search-modal");
+      var sTrigger = document.getElementById("search-trigger");
+      var sClose = document.getElementById("search-close-btn");
+      var sBackdrop = document.getElementById("search-backdrop");
+      var sInput = document.getElementById("global-search-input");
+      var sResults = document.getElementById("global-search-results");
+      var feedCache = null;
+
+      function renderHits(entries, query) {
+        if (!sResults) return;
+        var q = (query || "").trim().toLowerCase();
+        var filtered = entries.filter(function (e) {
+          if (!q) return true;
+          var t = (e.title || "").toLowerCase();
+          var c = (e.cats || "").toLowerCase();
+          return t.indexOf(q) !== -1 || c.indexOf(q) !== -1;
+        }).slice(0, 12);
+
+        if (!filtered.length) {
+          sResults.innerHTML = '<div style="padding:26px;text-align:center;color:var(--muted);font-size:0.9rem;">No instant matches. Press Enter to search full Blogger archive.</div>';
+          return;
+        }
+        sResults.innerHTML = filtered.map(function (item) {
+          return '<a class="search-result-item" href="' + item.url + '">' +
+            '<span class="search-result-title">' + item.title + '</span>' +
+            '<span class="search-result-meta">' + item.cats + (item.date ? ' \u00B7 ' + item.date : '') + '</span>' +
+            '</a>';
+        }).join("");
+      }
+
+      function loadFeed(cb) {
+        if (feedCache) { cb(feedCache); return; }
+        fetch("/feeds/posts/default?alt=json&max-results=150")
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            var entries = (d && d.feed && d.feed.entry) || [];
+            feedCache = entries.map(function (e) {
+              var link = "";
+              (e.link || []).forEach(function (l) { if (l.rel === "alternate") link = l.href; });
+              var cats = (e.category || []).map(function (c) { return c.term; }).join(", ") || "Essay";
+              var pub = (e.published && e.published.$t || "").slice(0, 10);
+              return { title: (e.title && e.title.$t) || "", url: link, cats: cats, date: pub };
+            });
+            cb(feedCache);
+          })
+          .catch(function () { cb([]); });
+      }
+
+      function openSearch() {
+        if (!modal) return;
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        if (sInput) sInput.focus();
+        loadFeed(function (entries) { renderHits(entries, sInput ? sInput.value : ""); });
+      }
+      function closeSearch() {
+        if (!modal) return;
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+      }
+
+      if (sTrigger) sTrigger.addEventListener("click", openSearch);
+      if (sClose) sClose.addEventListener("click", closeSearch);
+      if (sBackdrop) sBackdrop.addEventListener("click", closeSearch);
+      if (sInput) {
+        sInput.addEventListener("input", function () {
+          loadFeed(function (entries) { renderHits(entries, sInput.value); });
+        });
+        sInput.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" && sInput.value.trim()) {
+            window.location.href = "/search?q=" + encodeURIComponent(sInput.value.trim());
+          }
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          if (modal && modal.classList.contains("open")) closeSearch();
+          else openSearch();
+        } else if (e.key === "Escape") {
+          closeSearch();
+          closeDrawer();
+        }
+      });
+    })();
+    //]]>
+  </script>
+</body>
+</html>
